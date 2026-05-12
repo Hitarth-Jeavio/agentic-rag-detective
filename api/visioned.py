@@ -10,7 +10,7 @@ from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from langchain_core.messages import HumanMessage, ToolMessage
 from langchain_openai import ChatOpenAI
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from agent.multimodal import reason_over_image_and_text
@@ -63,10 +63,10 @@ def set_collection(col) -> None:
     global _agent
     _set_tools_collection(col)
     llm = ChatOpenAI(model="gpt-5.4-mini", streaming=True)
-    _agent = create_react_agent(
-        model=llm,
+    _agent = create_agent(
+        llm,
         tools=[retrieve_documents, grade_relevance, retrieve_image_context],
-        prompt=VISIONED_PROMPT,
+        system_prompt=VISIONED_PROMPT,
     )
 
 
