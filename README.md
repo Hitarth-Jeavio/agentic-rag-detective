@@ -10,9 +10,9 @@ A live demo that shows the evolution from naive RAG to agentic, multimodal RAG �
 
 | Detective | Approach | Verdict |
 |---|---|---|
-| **The Rookie** | Single vector query, top-k retrieval | Wrong suspect, high confidence |
-| **The Detective** | Query decomposition, self-grading, re-query | Correct suspect, evidence trail |
-| **Priya Menon (Vision)** | Agentic RAG + multimodal image analysis | Correct suspect + visual corroboration |
+| **Sub-inspector Karan Bose** | Single vector query, top-k retrieval | Wrong suspect, high confidence |
+| **Detective Aryan Sharma** | Query decomposition, self-grading, re-query | Correct suspect, evidence trail |
+| **Detective Priya Menon (Vision)** | Agentic RAG + multimodal image analysis | Correct suspect + visual corroboration |
 
 ---
 
@@ -97,11 +97,11 @@ Open **http://localhost:5173**
 
 ## Demo Flow
 
-1. **Tab 1 — The Rookie:** Watch it fire one query, grab the most prominent name in the docs, and return a confident wrong answer.
+1. **Tab 1 — Sub-inspector Karan Bose (The Rookie):** Watch him fire one query, grab the most prominent name in the docs, and return a confident wrong answer.
 
-2. **Tab 2 — The Detective:** Watch it decompose the question into sub-queries, grade its own evidence, re-query when scores are too low, and cross-reference three sources before issuing a verdict.
+2. **Tab 2 — Detective Aryan Sharma:** Watch him decompose the question into sub-queries, grade his own evidence, re-query when scores are too low, and cross-reference three sources before issuing a verdict.
 
-3. **Tab 3 — Priya Menon (Vision):** Same agentic loop, but now it pulls the floor plan and CCTV images. The timeline chart places Badge #2247 at Door 6 at 2:17 AM. The floor plan shows the only camera-blind route. Information that existed nowhere in the text.
+3. **Tab 3 — Detective Priya Menon (Vision):** Same agentic loop, but now she pulls the floor plan and CCTV images. The timeline chart places Badge #2247 at Door 6 at 2:17 AM. The floor plan shows the only camera-blind route. Information that existed nowhere in the text.
 
 ---
 
