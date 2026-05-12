@@ -1,0 +1,25 @@
+# Environment
+.env
+
+# Vector DB (generated, rebuild with ingest_heist.py)
+chroma_db/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Node
+ui/node_modules/
+ui/dist/
+
+# Session / temp files
+*.txt
