@@ -8,13 +8,13 @@ from typing import Generator
 
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
-from langchain_core.messages import HumanMessage, ToolMessage
+from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from agent.multimodal import reason_over_image_and_text
 from agent.tools import (
+    analyze_image_evidence,
     grade_relevance,
     retrieve_documents,
     retrieve_image_context,
@@ -22,7 +22,7 @@ from agent.tools import (
 )
 
 from .cases import CASE
-from .streaming import map_langgraph_chunk, sse
+from .streaming import map_langgraph_chunk, sse, _text
 
 router = APIRouter()
 _agent = None
@@ -43,20 +43,34 @@ Step 2 — Find the quiet suspects: \
 Search for who had the specific physical access route, specialist technical knowledge, \
 and an undisclosed buyer connection or failed alibi. These appear in secondary evidence.
 
-Step 3 — Retrieve ALL THREE visual exhibits with separate searches: \
-  - "gallery floor plan service corridor Door 6 access route key holder" \
-  - "CCTV service gate person carrying object gloves clothing vehicle" \
-  - "lab coat Room 114 forensic cuff stain embroidered initials" \
-For each image: what does it prove, and who does it eliminate based on their occupation, \
-build, or access?
+Step 3 — For EACH of the four visual exhibits: call retrieve_image_context to get the path, \
+then IMMEDIATELY call analyze_image_evidence with that path to actually examine the image. \
+Never reason about what an image shows without calling analyze_image_evidence first. \
+Do all four in sequence:
+  (a) retrieve_image_context("gallery floor plan service corridor Door 6 access route") \
+      → analyze_image_evidence: "Which room is adjacent to Door 6? Who holds that key?"
+  (b) retrieve_image_context("CCTV service gate person carrying painting dark clothing 02:43:19") \
+      → analyze_image_evidence: "What clothing and build does the person have? What occupation does this match?"
+  (c) retrieve_image_context("CCTV service gate person loading vehicle van registration 02:43:28") \
+      → analyze_image_evidence: "Read the vehicle registration plate character by character. \
+         Then compare it exactly to Meera Joshi's registered plate MH-02-BK-4872. \
+         Do they match? If not, state clearly what the plate IS and what this means for Meera Joshi."
+  (d) retrieve_image_context("Meera Joshi email documentation request insurance valuation Antwerp") \
+      → analyze_image_evidence: "Who sent and received this email? What documentation is requested? \
+         What does this prove about the Antwerp buyer connection?"
 
-Step 4: One suspect is cleared by what they ARE — their occupation, their clothing, their tools. \
-One suspect is confirmed by the same logic. That is your arrest.
+Step 4: Draw your arrest from what you actually observed in the images — not from the text narrative. \
+A plate that does NOT match a suspect's registered vehicle CLEARS that suspect on vehicle evidence.
 
-BEFORE EACH TOOL CALL: One or two sentences on what you are looking for. Then call the tool.
+BEFORE EACH TOOL CALL: One sentence on what you are looking for. Then call the tool.
 
-VERDICT: Culprit. \
-Three bullet points — one decisive clue per bullet. Under 150 words."""
+VERDICT FORMAT — use exactly this layout:
+🔴 ARRESTED: [Full Name] — [one sentence: the decisive evidence]
+✅ CLEARED: [Full Name] — [one short reason]
+✅ CLEARED: [Full Name] — [one short reason]
+Then four bullet points — one decisive visual clue per bullet. Under 200 words total. \
+End your verdict with this exact line: \
+In conclusion: [Arrested Name] is responsible because [one decisive visual reason]."""
 
 
 def set_collection(col) -> None:
@@ -65,17 +79,10 @@ def set_collection(col) -> None:
     llm = ChatOpenAI(model="gpt-5.4-mini", streaming=True)
     _agent = create_agent(
         llm,
-        tools=[retrieve_documents, grade_relevance, retrieve_image_context],
+        tools=[retrieve_documents, grade_relevance, retrieve_image_context, analyze_image_evidence],
         system_prompt=VISIONED_PROMPT,
     )
 
-
-def _extract_image_path(tool_content: str) -> str | None:
-    for line in tool_content.split("\n"):
-        if line.startswith("IMAGE_PATH:"):
-            path = line.replace("IMAGE_PATH:", "").strip()
-            return path if path else None
-    return None
 
 
 def _stream_visioned() -> Generator:
@@ -87,36 +94,34 @@ def _stream_visioned() -> Generator:
     print(f"Question: {question[:120]}...")
     print("="*60 + "\n")
 
-    all_tool_messages: list[ToolMessage] = []
-    final_text_answer: str = ""
     step = 0
 
     for chunk in _agent.stream(
         {"messages": [HumanMessage(content=question)]},
         stream_mode="updates",
     ):
-        if "tools" in chunk:
-            for msg in chunk["tools"].get("messages", []):
-                if isinstance(msg, ToolMessage):
-                    all_tool_messages.append(msg)
-
-        if "agent" in chunk:
-            for msg in chunk["agent"].get("messages", []):
+        if "model" in chunk:
+            for msg in chunk["model"].get("messages", []):
                 if hasattr(msg, "tool_calls") and msg.tool_calls:
-                    if hasattr(msg, "content") and msg.content and isinstance(msg.content, str):
-                        print(f"\n💭 REASONING: {msg.content.strip()[:300]}")
+                    reasoning = _text(getattr(msg, "content", "")).strip()
+                    if reasoning:
+                        print(f"\n💭 REASONING: {reasoning[:300]}")
                     for tc in msg.tool_calls:
                         step += 1
                         tool_name = tc.get("name", "")
                         query = tc.get("args", {}).get("query") or tc.get("args", {}).get("question") or ""
                         if tool_name == "retrieve_image_context":
                             print(f"  → [{step}] 🖼️  {tool_name}({query[:80]})")
+                        elif tool_name == "analyze_image_evidence":
+                            img = tc.get("args", {}).get("image_path", "")
+                            q = tc.get("args", {}).get("question", "")
+                            print(f"  → [{step}] 🔬 {tool_name}({img[-40:]} | {q[:60]})")
                         else:
                             print(f"  → [{step}] {tool_name}({query[:80]})")
-                elif hasattr(msg, "content") and isinstance(msg.content, str) and msg.content.strip():
-                    if not getattr(msg, "tool_calls", None):
-                        final_text_answer = msg.content
-                        print(f"\n📋 VERDICT:\n{msg.content[:500]}\n")
+                else:
+                    verdict = _text(getattr(msg, "content", "")).strip()
+                    if verdict:
+                        print(f"\n📋 VERDICT:\n{verdict[:500]}\n")
 
         if "tools" in chunk:
             for msg in chunk["tools"].get("messages", []):
@@ -129,36 +134,6 @@ def _stream_visioned() -> Generator:
 
         for event in map_langgraph_chunk(chunk):
             yield event
-
-    # Post-stream cross-modal reasoning — run on ALL retrieved images, not just the first
-    seen_paths: set[str] = set()
-    for tm in all_tool_messages:
-        content = str(tm.content)
-        if "IMAGE_PATH:" not in content:
-            continue
-        # A single tool message can contain multiple IMAGE_PATH entries
-        for line in content.split("\n"):
-            if not line.startswith("IMAGE_PATH:"):
-                continue
-            image_path = line.replace("IMAGE_PATH:", "").strip()
-            if not image_path or image_path in seen_paths:
-                continue
-            if not os.path.isfile(image_path):
-                continue
-            seen_paths.add(image_path)
-            image_name = os.path.basename(image_path)
-            print(f"\n🖼️  Cross-modal analysis: {image_name}")
-            try:
-                augmented = reason_over_image_and_text(
-                    question=question,
-                    image_path=image_path,
-                    text_context=final_text_answer,
-                )
-                print(f"  ↳ {augmented[:300]}...")
-                yield sse("visual", f"[{image_name}] {augmented[:600]}")
-            except Exception as exc:
-                print(f"  ↳ Failed: {exc}")
-                yield sse("visual", f"[{image_name}] Visual analysis skipped: {exc}")
 
     yield sse("done", "")
     print("\n" + "="*60)

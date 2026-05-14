@@ -12,6 +12,18 @@ def sse(event_type: str, content: str) -> str:
     return f"data: {payload}\n\n"
 
 
+def _text(content) -> str:
+    """Normalise AIMessage content to a plain string regardless of format."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "".join(
+            block.get("text", "") if isinstance(block, dict) else str(block)
+            for block in content
+        )
+    return str(content) if content else ""
+
+
 def map_langgraph_chunk(chunk: dict) -> list[str]:
     """
     Map a LangGraph stream chunk (stream_mode='updates') to a list of SSE strings.
@@ -23,14 +35,15 @@ def map_langgraph_chunk(chunk: dict) -> list[str]:
     """
     events: list[str] = []
 
-    if "agent" in chunk:
-        messages = chunk["agent"].get("messages", [])
+    if "model" in chunk:
+        messages = chunk["model"].get("messages", [])
         for msg in messages:
             if isinstance(msg, (AIMessage, AIMessageChunk)):
                 if msg.tool_calls:
                     # Emit reasoning text before the tool call if present
-                    if msg.content and isinstance(msg.content, str) and msg.content.strip():
-                        events.append(sse("thinking", msg.content.strip()))
+                    reasoning = _text(msg.content).strip()
+                    if reasoning:
+                        events.append(sse("thinking", reasoning))
 
                     for tc in msg.tool_calls:
                         tool_name = tc.get("name", "")
@@ -51,9 +64,11 @@ def map_langgraph_chunk(chunk: dict) -> list[str]:
                             # retrieve_documents or any other search tool
                             events.append(sse("searching", query))
 
-                elif msg.content and isinstance(msg.content, str) and msg.content.strip():
+                else:
                     # No tool calls → this is the final answer
-                    events.append(sse("verdict", msg.content))
+                    verdict = _text(msg.content).strip()
+                    if verdict:
+                        events.append(sse("verdict", verdict))
 
     elif "tools" in chunk:
         messages = chunk["tools"].get("messages", [])

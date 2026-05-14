@@ -11,9 +11,10 @@ const TEXT_EVIDENCE: EvidenceItem[] = [
 ];
 
 const VISUAL_EVIDENCE: EvidenceItem[] = [
-  { icon: '🗺️', label: 'Gallery Floor Plan', file: 'images/gallery_floor_plan.png'                },
-  { icon: '📷', label: 'CCTV Capture',        file: 'images/cctv_capture.png'                      },
-  { icon: '🧥', label: 'Lab Coat Evidence',   file: 'images/conservation_lab_coat_at_room_114.png' },
+  { icon: '🗺️', label: 'Gallery Floor Plan',  file: 'images/gallery_floor_plan.png'           },
+  { icon: '📷', label: 'CCTV — Carrying Object', file: 'images/cctv_capture1.png'              },
+  { icon: '📷', label: 'CCTV — At Vehicle',    file: 'images/cctv_capture2.png'                },
+  { icon: '📧', label: 'Meera Joshi Email',    file: 'images/meera_joshi_email_screenshot.png' },
 ];
 
 const TOP_CLUES_ITEM: EvidenceItem = {

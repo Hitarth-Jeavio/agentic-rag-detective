@@ -24,9 +24,10 @@ CASE = {
             {"icon": "🔬", "label": "Forensics Report",       "file": "forensics_report.md"},
         ],
         "visual": [
-            {"icon": "🗺️", "label": "Gallery Floor Plan",    "file": "images/gallery_floor_plan.png"},
-            {"icon": "📷", "label": "CCTV Capture",           "file": "images/cctv_capture.png"},
-            {"icon": "🧥", "label": "Lab Coat Evidence",      "file": "images/conservation_lab_coat_at_room_114.png"},
+            {"icon": "🗺️", "label": "Gallery Floor Plan",     "file": "images/gallery_floor_plan.png"},
+            {"icon": "📷", "label": "CCTV — Carrying Object", "file": "images/cctv_capture1.png"},
+            {"icon": "📷", "label": "CCTV — At Vehicle",      "file": "images/cctv_capture2.png"},
+            {"icon": "📧", "label": "Meera Joshi Email",      "file": "images/meera_joshi_email_screenshot.png"},
         ],
     },
     "questions": {
@@ -55,14 +56,19 @@ CASE = {
             "A hardware-level clearance removes a suspect entirely — job-role access is not conspiracy. "
             "SECOND — search for the two suspects with physical access to the specific theft route, "
             "the specialist technique required, and a buyer connection or collapsed alibi. "
-            "THIRD — retrieve and examine all three visual exhibits separately: "
-            "the gallery floor plan (who controls the route), "
-            "the CCTV service gate footage (what does the person's clothing and build tell you "
-            "about their occupation — and what vehicle is outside), "
-            "the Room 114 lab coat forensic evidence (whose coat, what stain, "
-            "which occupation does this item belong to and which does it exclude). "
-            "Name the culprit. "
-            "Three decisive visual clues. Under 150 words."
+            "THIRD — for each of the four visual exhibits, retrieve the image path then analyze it: "
+            "the gallery floor plan (who controls the route to Door 6), "
+            "the first CCTV frame 02:43:19 (clothing and build — what occupation does this match), "
+            "the second CCTV frame 02:43:28 (read the plate character by character, "
+            "compare it exactly to Meera Joshi's registered plate MH-02-BK-4872 — "
+            "if they differ, state that clearly as exculpatory vehicle evidence for Meera), "
+            "and the Meera Joshi email screenshot (who sent it, what documentation is being requested, "
+            "why would an appraiser need reverse-side photographs and conservation marks before any "
+            "announced exhibition or sale — what does this prove about intent and the buyer connection). "
+            "End with a verdict in exactly this format: "
+            "🔴 ARRESTED: [Name] — [one decisive sentence]. "
+            "Then for every other suspect: ✅ CLEARED: [Name] — [one short reason]. "
+            "Then four bullet points, one decisive visual clue each. Under 200 words total."
         ),
     },
 }

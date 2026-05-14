@@ -29,25 +29,41 @@ def add_documents(
     collection.add(documents=documents, metadatas=metadatas, ids=ids)
 
 
+def add_with_embeddings(
+    collection: chromadb.Collection,
+    embeddings: list[list[float]],
+    documents: list[str],
+    metadatas: list[dict],
+    ids: list[str],
+) -> None:
+    """Add documents with precomputed embeddings (bypasses ChromaDB's built-in embedder)."""
+    collection.add(
+        embeddings=embeddings,
+        documents=documents,
+        metadatas=metadatas,
+        ids=ids,
+    )
+
+
 def query(
     collection: chromadb.Collection,
-    query_text: str,
+    query_embedding: list[float],
     n_results: int = 4,
     where: dict | None = None,
 ) -> dict:
-    kwargs = {"query_texts": [query_text], "n_results": n_results}
+    kwargs = {"query_embeddings": [query_embedding], "n_results": n_results}
     if where:
         kwargs["where"] = where
     return collection.query(**kwargs)
 
 
-def query_by_image_description(
+def query_by_image(
     collection: chromadb.Collection,
-    image_description: str,
+    query_embedding: list[float],
     n_results: int = 2,
 ) -> dict:
     return collection.query(
-        query_texts=[image_description],
+        query_embeddings=[query_embedding],
         n_results=n_results,
         where={"type": "image"},
     )

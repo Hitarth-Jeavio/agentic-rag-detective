@@ -729,9 +729,6 @@ body {
 /* ── Log Entry ────────────────────────────────────────────────────────────── */
 .log-entry {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 7px 14px;
   border-bottom: 1px solid #f0ece6;
   animation: fadeInUp 0.2s ease both;
   font-family: var(--font-mono);
@@ -739,6 +736,14 @@ body {
 }
 .log-entry:last-child {
   border-bottom: none;
+}
+
+/* activity rows: horizontal single-line layout */
+.log-entry.activity {
+  align-items: baseline;
+  gap: 10px;
+  opacity: 0.6;
+  padding: 5px 14px;
 }
 
 .entry-icon {
@@ -761,50 +766,126 @@ body {
   min-width: 0;
 }
 
-/* entry type colours */
-.log-entry.thinking .entry-label {
-  color: var(--teal);
+/* ── Thought panel (thinking entries) ────────────────────────────────────── */
+.thought-panel {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  animation: fadeInUp 0.25s ease both;
 }
-.log-entry.thinking .entry-content {
-  color: #777;
+
+.thought-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+.thought-panel-header:hover {
+  background: var(--surface-2);
+}
+
+.thought-panel-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.thought-panel-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text);
+  flex: 1;
+}
+
+.thought-panel-chevron {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.thought-panel-body {
+  padding: 0 16px 16px;
+}
+
+.thought-content-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 20px;
+}
+
+/* Markdown inside thought box */
+.thought-content-box p {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-style: italic;
+  color: #444;
+  line-height: 1.8;
+  margin: 4px 0;
+}
+
+.thought-content-box strong {
+  color: var(--text);
   font-style: italic;
 }
 
-.log-entry.searching .entry-label {
-  color: var(--orange);
-}
-.log-entry.searching .entry-content {
-  color: var(--orange);
-}
-
-.log-entry.evidence .entry-label {
-  color: #999;
-}
-.log-entry.evidence .entry-content {
-  color: #333;
+.thought-content-box ul,
+.thought-content-box ol {
+  padding-left: 18px;
+  margin: 4px 0;
 }
 
-.log-entry.grading .entry-label {
-  color: var(--teal);
-}
-.log-entry.grading .entry-content {
-  color: var(--teal);
-}
-
-.log-entry.requery .entry-label {
-  color: var(--orange);
-}
-.log-entry.requery .entry-content {
-  color: var(--orange);
+.thought-content-box li {
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-style: italic;
+  color: #444;
+  line-height: 1.75;
+  margin: 3px 0;
 }
 
-.log-entry.visual .entry-label {
-  color: var(--red);
+.thought-content-box h1,
+.thought-content-box h2,
+.thought-content-box h3 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text);
+  letter-spacing: 0;
+  text-transform: none;
+  border: none;
+  margin: 12px 0 4px;
 }
-.log-entry.visual .entry-content {
-  color: #b33;
+.thought-content-box h1:first-child,
+.thought-content-box h2:first-child,
+.thought-content-box h3:first-child {
+  margin-top: 0;
 }
+
+.log-entry.activity .entry-label {
+  color: var(--text-dim);
+  width: 110px;
+}
+
+.log-entry.activity.searching .entry-label { color: var(--orange); }
+.log-entry.activity.searching .entry-content { color: var(--orange); }
+
+.log-entry.activity.grading .entry-label { color: var(--teal); }
+.log-entry.activity.grading .entry-content { color: var(--teal); }
+
+.log-entry.activity.requery .entry-label { color: var(--orange); }
+.log-entry.activity.requery .entry-content { color: var(--orange); font-style: italic; }
+
+.log-entry.activity.visual .entry-label { color: var(--red); }
+.log-entry.activity.visual .entry-content { color: #b33; }
 
 .log-entry.verdict {
   flex-direction: column;

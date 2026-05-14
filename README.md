@@ -36,8 +36,9 @@ ChromaDB (local) ◄── knowledge_base/heist/
     ├── gallery_inventory.md
     └── images/
         ├── gallery_floor_plan.png
-        ├── cctv_capture.png
-        └── conservation_lab_coat_at_room_114.png
+        ├── cctv_capture1.png
+        ├── cctv_capture2.png
+        └── meera_joshi_email_screenshot.png
 ```
 
 ---

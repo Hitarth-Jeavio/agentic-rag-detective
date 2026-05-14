@@ -70,7 +70,6 @@ export function useInvestigation(type: DetectiveType) {
     setState({ status: 'idle', entries: [] });
   }, [closeES]);
 
-  // cleanup on unmount
   useEffect(() => {
     return () => {
       closeES();

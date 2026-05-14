@@ -1,5 +1,5 @@
 """
-Multimodal reasoning using GPT-4o vision.
+Multimodal reasoning using GPT-5.4-mini vision.
 Handles image loading, base64 encoding, and cross-modal queries.
 """
 import base64
@@ -31,13 +31,13 @@ def reason_over_image_and_text(
     text_context: str,
 ) -> str:
     """
-    Ask GPT-4o to reason across an image and text context together.
+    Ask GPT-5.4-mini to reason across an image and text context together.
     This is the cross-modal reasoning capability.
     """
     image_data, mime = encode_image(image_path)
 
     response = _get_client().chat.completions.create(
-        model="gpt-4o",
+        model="gpt-5.4-mini",
         messages=[
             {
                 "role": "system",
@@ -66,7 +66,6 @@ def reason_over_image_and_text(
                 ],
             },
         ],
-        max_tokens=600,
     )
     return response.choices[0].message.content
 

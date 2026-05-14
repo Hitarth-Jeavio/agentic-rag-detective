@@ -13,17 +13,17 @@ interface Props {
 const DETECTIVE_META: Record<DetectiveType, { icon: string; name: string; desc: string }> = {
   rookie: {
     icon: '🔦',
-    name: 'The Rookie',
+    name: 'Classic RAG',
     desc: 'Classic RAG — single query, no verification, no tools.',
   },
   detective: {
     icon: '🕵️',
-    name: 'The Detective',
+    name: 'Agentic RAG',
     desc: 'Agentic RAG — decomposes the case, grades evidence, re-queries until sure.',
   },
   visioned: {
     icon: '👁️',
-    name: 'Detective + Vision',
+    name: 'Agentic RAG + Vision',
     desc: 'Agentic RAG + Vision — same as Detective plus reads charts and floor plans.',
   },
 };

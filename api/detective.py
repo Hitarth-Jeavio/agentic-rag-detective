@@ -19,7 +19,7 @@ from agent.tools import (
 )
 
 from .cases import CASE
-from .streaming import map_langgraph_chunk, sse
+from .streaming import map_langgraph_chunk, sse, _text
 
 router = APIRouter()
 _agent = None
@@ -50,7 +50,10 @@ what you are looking for and why the previous evidence led you here. Then call t
 
 VERDICT FORMAT: Brief. Confident. Name your prime suspect(s). \
 Two or three bullet points of key evidence per suspect. \
-Note what is still open. Under 200 words."""
+Note what is still open. Under 200 words. \
+End your verdict with a single line starting with "In conclusion:" that names \
+every suspect you concluded is responsible and states the one decisive reason — \
+keep the reason in plain simple language anyone can understand, no jargon."""
 
 
 def set_collection(col) -> None:
@@ -79,18 +82,21 @@ def _stream_detective() -> Generator:
         stream_mode="updates",
     ):
         # Print agent reasoning and tool calls to terminal
-        if "agent" in chunk:
-            for msg in chunk["agent"].get("messages", []):
+        if "model" in chunk:
+            for msg in chunk["model"].get("messages", []):
                 if hasattr(msg, "tool_calls") and msg.tool_calls:
-                    if hasattr(msg, "content") and msg.content and isinstance(msg.content, str):
-                        print(f"\n💭 REASONING: {msg.content.strip()[:300]}")
+                    reasoning = _text(getattr(msg, "content", "")).strip()
+                    if reasoning:
+                        print(f"\n💭 REASONING: {reasoning[:300]}")
                     for tc in msg.tool_calls:
                         step += 1
                         tool_name = tc.get("name", "")
                         query = tc.get("args", {}).get("query") or tc.get("args", {}).get("question") or ""
                         print(f"  → [{step}] {tool_name}({query[:80]})")
-                elif hasattr(msg, "content") and msg.content and isinstance(msg.content, str) and not getattr(msg, "tool_calls", None):
-                    print(f"\n📋 VERDICT:\n{msg.content[:500]}\n")
+                else:
+                    verdict = _text(getattr(msg, "content", "")).strip()
+                    if verdict:
+                        print(f"\n📋 VERDICT:\n{verdict[:500]}\n")
 
         if "tools" in chunk:
             for msg in chunk["tools"].get("messages", []):

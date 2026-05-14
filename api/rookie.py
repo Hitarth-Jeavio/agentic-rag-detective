@@ -3,11 +3,16 @@ Karan Bose — Rookie Detective: naive single-pass RAG, no tool use, no re-query
 Top-2 vector results only. Answers from surface context. Gets fooled by the misdirection.
 """
 import json
+import sys
+import os
 from typing import Generator
 
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from openai import OpenAI
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from agent.gemini_embed import embed_text
 
 from .cases import CASE
 
@@ -37,7 +42,7 @@ def _stream_rookie() -> Generator:
 
     # Simple vector search — only 2 results, no grading, no re-query
     try:
-        results = _collection.query(query_texts=[question], n_results=2)
+        results = _collection.query(query_embeddings=[embed_text(question)], n_results=2)
         print(f"  → Retrieved {len(results['documents'][0])} chunks from knowledge base")
     except Exception as e:
         print(f"  → ERROR: {e}")
@@ -71,7 +76,9 @@ def _stream_rookie() -> Generator:
                 "content": (
                     "You are Detective Karan Bose, a junior investigator. "
                     "Answer the question using only the provided case evidence. "
-                    "Be direct and confident. State your conclusion clearly."
+                    "Be direct and confident. State your conclusion clearly. "
+                    "End your response with this exact line: "
+                    "In conclusion: [Suspect Name] is responsible because [one key reason]."
                 ),
             },
             {

@@ -15,11 +15,12 @@ cd ui && npm install && cd ..
 # 3. Set OpenAI key
 export OPENAI_API_KEY=your_key_here
 
-# 4. Upload your 3 images to:
+# 4. Ensure images are in:
 #    knowledge_base/heist/images/
-#      - security_access_timeline.png
 #      - gallery_floor_plan.png
-#      - suspect_comparison_chart.png
+#      - cctv_capture1.png          (service gate — person carrying painting, 02:43:19)
+#      - cctv_capture2.png          (service gate — person loading vehicle, 02:43:28)
+#      - meera_joshi_email_screenshot.png
 
 # 5. Ingest the heist case documents (only needed once, or after uploading images)
 python knowledge_base/ingest_heist.py
@@ -111,6 +112,6 @@ Refresh the page. If still broken, explain the flow verbally:
 - [ ] Backend running: `uvicorn api.main:app --port 8000` — check http://localhost:8000/api/status
 - [ ] Frontend running: `npm run dev` — check http://localhost:5173
 - [ ] Browser in full screen, zoomed to 110%
-- [ ] All 3 images uploaded to `knowledge_base/heist/images/`
+- [ ] All 4 images present in `knowledge_base/heist/images/`
 - [ ] Run all 3 tabs once as a dry run before the session
 - [ ] Close Slack, notifications, email
