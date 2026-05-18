@@ -145,7 +145,7 @@ On 5 March 2025 — three days before conservation was completed — the apprais
 **Interpol Alert:** Pending — request raised by CIU, 16 March 2025
 **INTACH Notification:** Sent, 16 March 2025
 **Ministry of Culture Notification:** Filed by MIFA Director Dr. Dr. Anand Pradhan, 16 March 2025
-**International Art Recovery Network (IARN):** Alerted 16 March 2025; IARN flagged this work's profile as consistent with recent pattern of South Asian heritage pieces entering the European private collector market via maritime freight channels.
+**International Art Recovery Network (IARN):** Alerted 16 March 2025; IARN flagged this work's profile as consistent with recent pattern of South Asian heritage pieces entering the European private collector market via maritime freight channels. IARN has specifically flagged JNPT-linked container freight as the most common staging channel for this category of export; a freight coordination contact identified in field notes only as "K.V." was flagged as a known facilitator in a 2023 IARN advisory (Ref. IARN-ADV-2023-SA-007) covering the Mumbai–Gulf corridor.
 
 ---
 

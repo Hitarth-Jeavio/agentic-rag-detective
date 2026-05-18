@@ -171,6 +171,7 @@ Of all MIFA personnel, Vikram Singh is the individual whose known circumstances 
 | CCTV footage — service gate lane (Ballard Estate Service Road) | CIU | 16–17 March 2025 |
 | Vehicle identification — grey Mahindra Bolero, service gate | Mumbai Traffic Bureau | TBD |
 | Confirm whether grey Bolero links to freight or logistics entity | CIU | TBD |
+| Follow-up on K. Varde (Kirtikar Varde), freight agent, JNPT CFS Complex, Nhava Sheva — confirm whether CFS Unit F-17 (booked under manifest ref. KV-MUM-2025-0892, consignee: private, Dubai; declared: "antique decorative panel, 90×120 cm approx.") is associated with this case; vessel *MV Gulf Meridian* (Jebel Ali call, ETD 22 March 2025, JNPT) flagged in IARN notice IARN-ADV-2023-SA-007 | CIU / MFSL / Customs JNPT | PRIORITY — 17 March 2025 |
 | CCTV Channel 1 (Security Post) — verify Vikram Singh physical desk presence at each logged check-in interval | CIU | Priority |
 | Confirm Rohan Kulkarni's physical presence at National Curatorial Symposium, Hyderabad (badge collected by third party — personal verification outstanding) | CIU | Priority |
 | Cross-check who among MIFA staff has access to micro-crystalline transport wax | CIU / MFSL | TBD |
